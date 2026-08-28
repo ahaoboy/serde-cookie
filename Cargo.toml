@@ -1,0 +1,29 @@
+[package]
+name = "serde-cookie"
+version = "0.1.0"
+edition = "2024"
+description = "A Rust library to parse the Netscape HTTP Cookie File format with serde support."
+license = "MIT"
+
+[lib]
+name = "serde_cookie"
+path = "src/lib.rs"
+
+[[bin]]
+name = "serde-cookie"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[features]
+default = ["cli"]
+# Enables the `serde-cookie` CLI binary and its dependencies.
+cli = ["dep:clap", "dep:serde_json"]
+# Enables conversion of a `CookieJar` into a `reqwest::cookie::Jar`.
+reqwest = ["dep:reqwest"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", optional = true }
+thiserror = "2"
+clap = { version = "4", features = ["derive"], optional = true }
+reqwest = { version = "0.12", features = ["cookies"], default-features = false, optional = true }
